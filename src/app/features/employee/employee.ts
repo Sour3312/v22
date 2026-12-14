@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Shared } from '../../service/shared/shared';
 
 @Component({
   imports: [],
@@ -6,4 +7,10 @@ import { Component } from '@angular/core';
   styleUrl: './employee.css',
   templateUrl: './employee.html',
 })
-export class Employee {}
+export class Employee {
+  servicee = inject(Shared);
+
+  emit(event:any){debugger
+    this.servicee.subject$.next(event.target.value)
+  }
+}
